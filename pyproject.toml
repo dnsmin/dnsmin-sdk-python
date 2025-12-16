@@ -1,0 +1,23 @@
+[project]
+name = "dnsmin"
+version = "0.0.1"
+authors = [
+  { name="Azorian Solutions", email="help@azorian.solutions" },
+]
+description = "DNSMin Python SDK provides a convenient way to consume the features of the DNSMin API."
+readme = "README.md"
+license = { file="LICENSE" }
+requires-python = ">=3.12"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/dnsmin/dnsmin-sdk-python"
+"Bug Tracker" = "https://github.com/dnsmin/dnsmin-sdk-python/issues"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
