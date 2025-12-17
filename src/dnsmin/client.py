@@ -1,6 +1,7 @@
 from dnsmin.config import Config
 from dnsmin.transport import Transport, AsyncTransport
 from dnsmin.enums import ApiVersionEnum
+from dnsmin.resources.acl import AclAPI, AsyncAclAPI
 from dnsmin.resources.auth import AuthAPI, AsyncAuthAPI
 from dnsmin.resources.servers import ServersAPI, AsyncServersAPI
 from dnsmin.resources.system import SystemAPI, AsyncSystemAPI
@@ -11,6 +12,9 @@ from dnsmin.resources.zones import ZonesAPI, AsyncZonesAPI
 
 class ApiClient:
     """Provides a synchronous client for the DNSMin API."""
+
+    acl: AclAPI
+    """Provides a synchronous API client for managing ACL resources."""
 
     auth: AuthAPI
     """Provides a synchronous API client for managing authentication resources."""
@@ -43,6 +47,7 @@ class ApiClient:
 
         transport = Transport(config)
 
+        self.acl = AclAPI("/acl", transport)
         self.auth = AuthAPI("/auth", transport)
         self.servers = ServersAPI("/servers", transport)
         self.system = SystemAPI("/system", transport)
@@ -53,6 +58,9 @@ class ApiClient:
 
 class AsyncApiClient:
     """Provides an asynchronous client for the DNSMin API."""
+
+    acl: AsyncAclAPI
+    """Provides an asynchronous API client for managing ACL resources."""
 
     auth: AsyncAuthAPI
     """Provides an asynchronous API client for managing authentication resources."""
@@ -85,6 +93,7 @@ class AsyncApiClient:
 
         transport = AsyncTransport(config)
 
+        self.acl = AsyncAclAPI("/acl", transport)
         self.auth = AsyncAuthAPI("/auth", transport)
         self.servers = AsyncServersAPI("/servers", transport)
         self.system = AsyncSystemAPI("/system", transport)

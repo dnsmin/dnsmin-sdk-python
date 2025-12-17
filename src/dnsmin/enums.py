@@ -6,6 +6,49 @@ class ApiVersionEnum(str, Enum):
     v1 = 'v1'
 
 
+class PrincipalTypeEnum(str, Enum):
+    """Defines the app's principal types."""
+    all = 'all'
+    role = 'role'
+    tenant = 'tenant'
+    group = 'group'
+    client = 'client'
+    user = 'user'
+
+
+class ResourceTypeEnum(str, Enum):
+    """Defines the app's resource types."""
+    all = 'all'
+    auth_user = 'auth:user'
+    auth_user_authenticator = 'auth:user_authenticator'
+    auth_session = 'auth:session'
+    auth_client = 'auth:client'
+    auth_refresh_token = 'auth:refresh_token'
+    acl_principal = 'acl:principal'
+    acl_principal_role = 'acl:principal_role'
+    acl_role = 'acl:role'
+    acl_role_association = 'acl:role_association'
+    acl_policy = 'acl:policy'
+    settings_setting = 'settings:setting'
+    system_stopgap_domain = 'system:stopgap_domain'
+    system_timezone = 'system:timezone'
+    tenants_tenant = 'tenants:tenant'
+    servers_server = 'servers:server'
+    servers_auto_primary = 'servers:auto_primary'
+    keys_crypto_key = 'keys:crypto_key'
+    keys_tsig_key = 'keys:tsig_key'
+    zones_azone = 'zones:azone'
+    zones_azone_record = 'zones:azone_record'
+    zones_azone_metadata = 'zones:azone_metadata'
+    zones_rzone = 'zones:rzone'
+    zones_rzone_record = 'zones:rzone_record'
+    views_view = 'views:view'
+    views_zone = 'views:zone'
+    views_network = 'views:network'
+    tasks_job = 'tasks:job'
+    tasks_job_activity = 'tasks:job_activity'
+
+
 class UserStatusEnum(str, Enum):
     """Defines the different statuses a user can have."""
     pending = 'pending'
