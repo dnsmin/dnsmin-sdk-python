@@ -40,7 +40,7 @@ client_secret = 'CLIENT-SECRET-HERE'
 api_client = ApiClient(base_url=base_url, token_url=token_url, client_id=client_id, client_secret=client_secret)
 
 # Retrieve all users
-users = api_client.users.list()
+users = api_client.auth.users.list()
 
 # Retrieve all authoritative zones available to the given client credentials
 authoritative_zones = api_client.zones.authoritative.list()
@@ -61,7 +61,7 @@ client_secret = 'CLIENT-SECRET-HERE'
 api_client = AsyncApiClient(base_url=base_url, token_url=token_url, client_id=client_id, client_secret=client_secret)
 
 # Retrieve all users
-users = await api_client.users.list()
+users = await api_client.auth.users.list()
 
 # Retrieve all authoritative zones available to the given client credentials
 authoritative_zones = await api_client.zones.authoritative.list()
