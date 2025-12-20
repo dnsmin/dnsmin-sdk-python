@@ -5,6 +5,7 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, Field
 
 from dnsmin.enums import ServerTypeEnum, AuthServerModeEnum
+from dnsmin.models.sync import ServerSyncPolicy
 
 
 class Server(BaseModel):
@@ -67,6 +68,14 @@ class Server(BaseModel):
         default=False,
     )
     """Indicates whether the server is shared between tenants."""
+
+    sync_policy: Optional[ServerSyncPolicy] = Field(
+        title='Synchronization Policy',
+        description='The synchronization policy of the server.',
+        default=None,
+        examples=[ServerSyncPolicy()],
+    )
+    """The synchronization policy of the server."""
 
     created_at: datetime = Field(
         title='Created At',
@@ -138,6 +147,14 @@ class CreateServer(BaseModel):
         default=False,
     )
     """Indicates whether the server is shared between tenants."""
+
+    sync_policy: Optional[ServerSyncPolicy] = Field(
+        title='Synchronization Policy',
+        description='The synchronization policy of the server.',
+        default=None,
+        examples=[ServerSyncPolicy()],
+    )
+    """The synchronization policy of the server."""
 
 
 class UpdateServer(CreateServer):

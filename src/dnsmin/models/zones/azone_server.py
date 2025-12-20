@@ -5,6 +5,7 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, Field
 
 from dnsmin.enums import ZoneServerStateEnum
+from dnsmin.models.sync import ZoneSyncPolicy
 
 
 class AZoneServer(BaseModel):
@@ -38,6 +39,14 @@ class AZoneServer(BaseModel):
         examples=[uuid4()],
     )
     """The synchronization state of the relationship."""
+
+    sync_policy: Optional[ZoneSyncPolicy] = Field(
+        title='Synchronization Policy',
+        description='The synchronization policy of the relationship.',
+        default=None,
+        examples=[ZoneSyncPolicy()],
+    )
+    """The synchronization policy of the relationship."""
 
     created_at: datetime = Field(
         title='Created At',
@@ -87,6 +96,14 @@ class CreateAZoneServer(BaseModel):
         examples=[uuid4()],
     )
     """The synchronization state of the relationship."""
+
+    sync_policy: Optional[ZoneSyncPolicy] = Field(
+        title='Synchronization Policy',
+        description='The synchronization policy of the relationship.',
+        default=None,
+        examples=[ZoneSyncPolicy()],
+    )
+    """The synchronization policy of the relationship."""
 
 
 class UpdateAZoneServer(CreateAZoneServer):
