@@ -4,7 +4,7 @@ from uuid import UUID, uuid4
 
 from pydantic import BaseModel, Field
 
-from dnsmin.enums import ServerTypeEnum
+from dnsmin.enums import ServerTypeEnum, AuthServerModeEnum
 
 
 class Server(BaseModel):
@@ -22,6 +22,19 @@ class Server(BaseModel):
         description='The type of DNS server.',
     )
     """The type of DNS server."""
+
+    mode: AuthServerModeEnum = Field(
+        title='Server Mode',
+        description='The mode of DNS server.',
+    )
+    """The mode of DNS server."""
+
+    server_id: str = Field(
+        title='Server API ID',
+        description='The API server ID of the server.',
+        default='localhost',
+    )
+    """The API server ID of the server."""
 
     version: str = Field(
         title='Software Version',
@@ -80,6 +93,19 @@ class CreateServer(BaseModel):
         description='The type of DNS server.',
     )
     """The type of DNS server."""
+
+    mode: AuthServerModeEnum = Field(
+        title='Server Mode',
+        description='The mode of DNS server.',
+    )
+    """The mode of DNS server."""
+
+    server_id: str = Field(
+        title='Server API ID',
+        description='The API server ID of the server.',
+        default='localhost',
+    )
+    """The API server ID of the server."""
 
     version: str = Field(
         title='Software Version',
