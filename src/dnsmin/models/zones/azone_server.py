@@ -64,6 +64,14 @@ class AZoneServer(BaseModel):
     )
     """The timestamp representing when the authoritative zone record was last updated."""
 
+    synchronized_at: Optional[datetime] = Field(
+        title='Synchronized At',
+        description='The timestamp representing when the zone was last synchronized.',
+        default=None,
+        examples=[datetime.now()],
+    )
+    """The timestamp representing when the zone was last synchronized."""
+
 
 class CreateAZoneServer(BaseModel):
     """Provides an API input model for creating authoritative zone records."""
